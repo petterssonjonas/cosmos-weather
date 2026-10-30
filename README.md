@@ -67,6 +67,16 @@ Launch **Cosmos Weather** from the desktop launcher, or run:
 
 If necessary, reopen the launcher or log in again. No panel enable step is needed. Installation does not change panel configuration or tiling settings.
 
+## COSMIC compatibility
+
+`Cargo.lock` pins libcosmic and its Iced crates to [`95236a9`](https://github.com/pop-os/libcosmic/commit/95236a944bfd51c63a2fc65fe50a592c47168d40), including the current COSMIC 1.11-era startup fixes. This upstream version requires Rust 1.93 or newer. Weather's locked build uses **this repository's** lockfile, not the adjacent datetime repository's lockfile; both direct and shared-library dependencies resolve to the same libcosmic revision.
+
+The datetime path dependency enables libcosmic's applet, Wayland and multi-window features transitively. Weather nevertheless uses the normal application startup path, with a 1040 × 660 initial window and a 920 × 620 minimum; it does not use panel autosizing or the applet standalone-sizing workaround.
+
+The launcher registration, window application ID and session D-Bus name are all `dev.jp.CosmosWeather`. Launcher invocations execute `cosmos-weather`, which forwards arguments and activation tokens to an existing instance through libcosmic's single-instance support. A working session D-Bus is required for that reuse; without it, libcosmic falls back to starting a separate application instance.
+
+Raising or restoring an existing window remains subject to the compositor's Wayland activation policy. A terminal launch without an activation token can forward settings successfully without bringing a minimized window to the foreground.
+
 ## Use and limits
 
 Search for a city explicitly, select a result, then choose Hourly or Daily. Settings provides Celsius/Fahrenheit and provider information. Up to 64 locations can be saved. There is no automatic or IP-based location detection.
