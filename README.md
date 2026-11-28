@@ -69,7 +69,7 @@ If necessary, reopen the launcher or log in again. No panel enable step is neede
 
 ## COSMIC compatibility
 
-`Cargo.lock` pins libcosmic and its Iced crates to [`95236a9`](https://github.com/pop-os/libcosmic/commit/95236a944bfd51c63a2fc65fe50a592c47168d40), including the current COSMIC 1.11-era startup fixes. This upstream version requires Rust 1.93 or newer. Weather's locked build uses **this repository's** lockfile, not the adjacent datetime repository's lockfile; both direct and shared-library dependencies resolve to the same libcosmic revision.
+`Cargo.lock` pins libcosmic to [`be7937d`](https://github.com/pop-os/libcosmic/commit/be7937d5c2495d002311709d0e68c3f8f845265a), the revision used by the COSMIC Epoch 1.12.0 release. This upstream version requires Rust 1.93 or newer. Weather's locked build uses **this repository's** lockfile, not the adjacent datetime repository's lockfile; both direct and shared-library dependencies resolve to the same libcosmic revision.
 
 The datetime path dependency enables libcosmic's applet, Wayland and multi-window features transitively. Weather nevertheless uses the normal application startup path, with a 1040 × 660 initial window and a 920 × 620 minimum; it does not use panel autosizing or the applet standalone-sizing workaround.
 
